@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>A4 图标点选 (emoji版)</title>
+<style>
+body{font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:40px;background:#f5f5f5}
+.box{background:white;padding:30px;border-radius:8px;max-width:520px;text-align:center}
+#prompt{font-size:18px;margin:15px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px auto;width:300px}
+.cell{width:96px;height:96px;background:#fafafa;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:60px;cursor:pointer;user-select:none}
+.cell.selected{border-color:green;background:#dfd}
+button{padding:10px 20px;font-size:16px;margin:5px}
+#msg{margin-top:15px;font-weight:bold;min-height:24px}
+</style></head><body><div class="box">
+<h2>A4 · 图标点选 (按提示 - emoji版)</h2>
+<div id="prompt"></div>
+<div class="grid" id="grid"></div>
+<button onclick="submit()">提交</button>
+<button onclick="gen()">刷新</button>
+<div id="msg"></div>
+</div><script>
+// 用 emoji 当图标（M3 视觉识别率高）
+const ICONS=[
+  {n:'苹果',e:'🍎'},{n:'香蕉',e:'🍌'},{n:'葡萄',e:'🍇'},{n:'西瓜',e:'🍉'},
+  {n:'猫',e:'🐱'},{n:'狗',e:'🐶'},{n:'鱼',e:'🐟'},{n:'鸟',e:'🐦'},
+  {n:'汽车',e:'🚗'},{n:'飞机',e:'✈️'},{n:'自行车',e:'🚲'},{n:'船',e:'🚢'},
+  {n:'树',e:'🌳'},{n:'花',e:'🌸'},{n:'房子',e:'🏠'},{n:'太阳',e:'☀️'},
+  {n:'月亮',e:'🌙'},{n:'星星',e:'⭐'},{n:'云',e:'☁️'},{n:'雨',e:'🌧️'},
+  {n:'雪',e:'❄️'},{n:'火',e:'🔥'},{n:'心',e:'❤️'},{n:'钟',e:'⏰'},
+  {n:'相机',e:'📷'},{n:'手机',e:'📱'},{n:'电脑',e:'💻'},{n:'书',e:'📖'},
+  {n:'钥匙',e:'🔑'},{n:'灯',e:'💡'},{n:'杯',e:'☕'},{n:'刀',e:'🔪'},
+  {n:'球',e:'⚽'},{n:'彩虹',e:'🌈'}
+];
+let TARGET,TARGET_NAME;
+function gen(){
+  const g=document.getElementById('grid');g.innerHTML='';
+  const shuffled=[...ICONS].sort(()=>Math.random()-0.5);
+  const numTargets=2+Math.floor(Math.random()*2);
+  TARGET=shuffled.slice(0,numTargets);
+  TARGET_NAME=TARGET[0].n;
+  document.getElementById('prompt').textContent='请点击所有 "'+TARGET.map(t=>t.n).join(' 和 ')+'"';
+  const cells=[...TARGET,...ICONS.filter(i=>!TARGET.find(t=>t.n===i.n))].slice(0,9).sort(()=>Math.random()-0.5);
+  cells.forEach(ic=>{
+    const d=document.createElement('div');d.className='cell';d.dataset.name=ic.n;d.textContent=ic.e;
+    d.onclick=()=>d.classList.toggle('selected');
+    g.appendChild(d);
+  });
+}
+function submit(){
+  const sel=[...document.querySelectorAll('.cell.selected')].map(e=>e.dataset.name);
+  const m=document.getElementById('msg');
+  const correct=sel.length===TARGET.length && sel.every(n=>TARGET.find(t=>t.n===n));
+  if(correct){m.style.color='green';m.textContent='✅ 通过！点对了所有 '+TARGET_NAME;}
+  else{m.style.color='red';m.textContent='❌ 应该是: '+TARGET.map(t=>t.n).join(',');}
+}
+gen();
+</script></body></html>

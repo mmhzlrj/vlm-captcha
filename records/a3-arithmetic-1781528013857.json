@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-06-15T20:53:33",
+  "type": "a3-arithmetic",
+  "url": "http://localhost:8765/captcha/a3-arithmetic",
+  "m3_raw": "<think>\nThe user wants me to output just the math expression without the \"= ?\" part, using standard operators. The image shows \"29 - 11 = ?\".\n\nI should output: 29-11\n</think>\n29-11",
+  "parsed": {
+    "expr": "29-11",
+    "result": 18
+  },
+  "success": true,
+  "ui_msg": "✅ 正确",
+  "version": "v1.1"
+}

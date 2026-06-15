@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-06-15T21:30:51",
+  "type": "b3-text-click",
+  "url": "http://localhost:8765/captcha/b3-text-click",
+  "m3_raw": "<think>\nLet me analyze the image carefully. It's a 400x200 Chinese captcha image with characters scattered on a blue gradient background.\n\nLooking at the image, I need to identify all characters:\n- 花 (top left area)\n- 森 (top right area)\n- 雨 (middle left)\n- 火 (middle left, next to 雨)\n- 海 (bottom left)\n- 草 (middle right)\n- 川 (middle right, next to 草)\n- 川 (bottom center)\n\nThe targets are: 花, 雨, 草\n\nLet me estimate the center coordinates of each target character:\n- 花: appears to be around x=130, y=35\n- 雨: appears to be around x=80, y=95\n- 草: appears to be around x=290, y=140\n\nLet me look more carefully at positions:\n- 花: around (130, 35) - top left\n- 森: around (315, 40) - top right\n- 雨: around (80, 90) - middle left\n- 火: around (120, 95) - middle left\n- 海: around (80, 165) - bottom left\n- 草: around (285, 135) - middle right\n- 川: around (315, 140) - middle right\n- 川: around (200, 185) - bottom center\n\nFor confidence levels, the main targets should have high confidence.\n</think>\n```json\n{\n  \"chars\": [\"花\", \"森\", \"雨\", \"火\", \"海\", \"草\", \"川\", \"川\"],\n  \"targets\": [\n    {\"char\": \"花\", \"x\": 130, \"y\": 35, \"confidence\": 95},\n    {\"char\": \"雨\", \"x\": 80, \"y\": 90, \"confidence\": 94},\n    {\"char\": \"草\", \"x\": 285, \"y\": 135, \"confidence\": 93}\n  ]\n}\n```",
+  "parsed": {
+    "clicks": [
+      [
+        130,
+        35,
+        "花"
+      ],
+      [
+        80,
+        90,
+        "雨"
+      ],
+      [
+        285,
+        135,
+        "草"
+      ]
+    ],
+    "results": [
+      {
+        "char": "花",
+        "dist": 16
+      },
+      {
+        "char": "雨",
+        "dist": 14
+      },
+      {
+        "char": "川",
+        "dist": 14
+      }
+    ],
+    "targets": [
+      "花",
+      "雨",
+      "草"
+    ]
+  },
+  "success": false,
+  "ui_msg": "❌ 正确顺序: 花→雨→草",
+  "version": "v1.5-glm"
+}

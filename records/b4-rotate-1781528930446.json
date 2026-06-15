@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-06-15T21:08:50",
+  "type": "b4-rotate",
+  "url": "http://localhost:8765/captcha/b4-rotate",
+  "m3_raw": "<think>\nThe red arrow points straight up (0°). The blue arrow, labeled \"目标\" (target), appears to be pointing toward the upper right at roughly a 45° angle from the up direction (clockwise), but I need to look more carefully.\n\nLooking at the image, the blue arrow is in the lower portion of the image and appears to be pointing toward the upper-right, roughly at about a 30-60° angle from vertical (upward).\n\nThe red arrow points straight up (0°). I need to determine how much clockwise rotation is needed to align the red arrow with the blue arrow's direction.\n\nThe blue arrow appears to be pointing up and to the right at about a 45° angle. Since we need 30° multiples, the closest would be 30° or 60°.\n\nLooking again at the image description - the blue arrow is in the lower-left area pointing toward the upper-right. The angle from vertical (up) to the blue arrow's direction appears to be approximately 30-45°.\n\nThe closest 30° multiple would be 30°.\n\nWait, let me reconsider. The blue arrow's tip points to the upper right. The red arrow currently points straight up. To align the red arrow with the blue arrow, I need to rotate it clockwise by the angle between up and the blue arrow's direction.\n\nIf the blue arrow points at about 30° clockwise from up, then the answer is 30°.\n\nLooking at the image more carefully, the blue arrow seems to be at roughly 30-45° from vertical. The closest 30° multiple would be 30°.\n</think>\n{\"degrees\": 30}",
+  "parsed": {
+    "m3_deg": 30,
+    "final_deg": -120,
+    "real": -120,
+    "tried": [
+      30,
+      60,
+      0,
+      90,
+      -30,
+      120,
+      -60,
+      150,
+      -90,
+      -180,
+      -120,
+      -150
+    ]
+  },
+  "success": true,
+  "ui_msg": "OK",
+  "version": "v1.3-neighborhood"
+}

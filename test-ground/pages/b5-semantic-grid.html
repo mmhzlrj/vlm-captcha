@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>B5 语义网格 (emoji版)</title>
+<style>
+body{font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:40px;background:#f5f5f5}
+.box{background:white;padding:30px;border-radius:8px;max-width:420px;text-align:center}
+#prompt{font-size:18px;font-weight:bold;margin:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:330px;margin:20px auto}
+.cell{width:106px;height:106px;background:#fafafa;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:64px;cursor:pointer}
+.cell.selected{background:#dfd;border-color:green}
+button{padding:10px 20px;font-size:16px;margin:5px}
+#msg{margin-top:15px;font-weight:bold;min-height:24px}
+</style></head><body><div class="box">
+<h2>B5 · 语义推理网格 (3×3 - emoji版)</h2>
+<div id="prompt"></div>
+<div class="grid" id="grid"></div>
+<button onclick="submit()">提交</button>
+<button onclick="gen()">刷新</button>
+<div id="msg"></div>
+</div><script>
+const GROUPS={
+  '动物':[{n:'猫',e:'🐱'},{n:'狗',e:'🐶'},{n:'鱼',e:'🐟'},{n:'鸟',e:'🐦'},{n:'兔',e:'🐰'},{n:'马',e:'🐴'},{n:'牛',e:'🐮'},{n:'羊',e:'🐑'},{n:'鸡',e:'🐔'},{n:'鸭',e:'🦆'},{n:'猪',e:'🐷'},{n:'象',e:'🐘'}],
+  '水果':[{n:'苹果',e:'🍎'},{n:'香蕉',e:'🍌'},{n:'葡萄',e:'🍇'},{n:'西瓜',e:'🍉'},{n:'橙子',e:'🍊'},{n:'桃',e:'🍑'},{n:'梨',e:'🍐'},{n:'草莓',e:'🍓'},{n:'菠萝',e:'🍍'},{n:'樱桃',e:'🍒'},{n:'柠檬',e:'🍋'},{n:'椰子',e:'🥥'}],
+  '交通工具':[{n:'汽车',e:'🚗'},{n:'飞机',e:'✈️'},{n:'自行车',e:'🚲'},{n:'船',e:'🚢'},{n:'火车',e:'🚂'},{n:'公交车',e:'🚌'},{n:'摩托车',e:'🏍️'},{n:'出租车',e:'🚕'},{n:'地铁',e:'🚇'},{n:'卡车',e:'🚚'},{n:'救护车',e:'🚑'},{n:'消防车',e:'🚒'}]
+};
+const PROMPTS={
+  '动物':'所有动物',
+  '水果':'所有水果',
+  '交通工具':'所有交通工具'
+};
+let TARGET_GROUP,CELLS=[];
+// v1.1 修复: 把 TARGET_GROUP 暴露到 window 方便 debug + 校验
+function gen(){
+  const keys=Object.keys(GROUPS);
+  TARGET_GROUP=keys[Math.floor(Math.random()*keys.length)];
+  window.TARGET_GROUP=TARGET_GROUP;
+  document.getElementById('prompt').textContent='请点击图中所有 "'+PROMPTS[TARGET_GROUP]+'"';
+  const targets=GROUPS[TARGET_GROUP].slice(0,Math.min(4,GROUPS[TARGET_GROUP].length));
+  const others=keys.filter(k=>k!==TARGET_GROUP).flatMap(k=>GROUPS[k]);
+  CELLS=[...targets,...others].slice(0,9).sort(()=>Math.random()-0.5);
+  const g=document.getElementById('grid');g.innerHTML='';
+  CELLS.forEach(ic=>{
+    const d=document.createElement('div');d.className='cell';
+    d.dataset.grp=Object.keys(GROUPS).find(k=>GROUPS[k].find(x=>x.n===ic.n));
+    d.textContent=ic.e;d.onclick=()=>d.classList.toggle('selected');g.appendChild(d);
+  });
+}
+// v1.1 修复: 只比较"选中且 group==target"的 cell 数量 (不要选中的全比较)
+function submit(){
+  const cells=document.querySelectorAll('.cell');
+  const target=window.TARGET_GROUP;
+  let correctCount=0, wrongCount=0;
+  cells.forEach(c=>{
+    const sel=c.classList.contains('selected');
+    const isTarget=c.dataset.grp===target;
+    if(sel && isTarget) correctCount++;
+    if(sel && !isTarget) wrongCount++;
+  });
+  const expectedCount=Array.from(cells).filter(c=>c.dataset.grp===target).length;
+  const m=document.getElementById('msg');
+  if(correctCount===expectedCount && wrongCount===0){
+    m.style.color='green';m.textContent='✅ 通过！';
+  }else{
+    m.style.color='red';
+    m.textContent='❌ 选对 '+correctCount+'/'+expectedCount+', 错选 '+wrongCount;
+  }
+}
+gen();
+</script></body></html>

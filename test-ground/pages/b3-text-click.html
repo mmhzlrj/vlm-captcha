@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>B3 文字点选</title>
+<style>
+body{font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:40px;background:#f5f5f5}
+.box{background:white;padding:30px;border-radius:8px;max-width:520px;text-align:center}
+#prompt{font-size:18px;margin:15px;font-weight:bold}
+#img{position:relative;width:400px;height:200px;background:linear-gradient(135deg,#88f,#8ff);border:1px solid #ccc;margin:20px auto;cursor:crosshair}
+.char{position:absolute;font-size:32px;font-weight:bold;color:rgba(255,255,255,0.95);text-shadow:1px 1px 2px rgba(0,0,0,0.4);cursor:pointer;user-select:none}
+.char.clicked{color:rgba(0,180,0,0.95)}
+button{padding:10px 20px;font-size:16px;margin:5px}
+#msg{margin-top:15px;font-weight:bold;min-height:24px}
+</style></head><body><div class="box">
+<h2>B3 · 文字点选 (按顺序点)</h2>
+<div id="prompt"></div>
+<div id="img"></div>
+<button onclick="submit()">提交</button>
+<button onclick="gen()">刷新</button>
+<div id="msg"></div>
+</div><script>
+const CHARS=['森','林','大','海','山','川','日','月','星','云','雨','雪','花','草','树','石','水','火','风','雷'];
+let TARGETS=[],CLICKED=[];
+function gen(){
+  CLICKED=[];const img=document.getElementById('img');img.innerHTML='';
+  // 随机 3-4 个不同的目标字符
+  const shuffled=[...CHARS].sort(()=>Math.random()-0.5);
+  TARGETS=shuffled.slice(0,3+Math.floor(Math.random()*2));
+  // 提示：按顺序点出文字
+  const sentences=['请依次点击：','请按顺序点选：','请点击：'];
+  document.getElementById('prompt').textContent=sentences[Math.floor(Math.random()*sentences.length)]+TARGETS.join(' → ');
+  // 在图上铺 8-10 个字符（含目标和干扰）
+  const all=[...TARGETS,...CHARS.filter(c=>!TARGETS.includes(c)).slice(0,5+Math.floor(Math.random()*3))].sort(()=>Math.random()-0.5);
+  all.forEach((ch,i)=>{
+    const d=document.createElement('div');d.className='char';d.textContent=ch;
+    d.style.left=(20+Math.random()*320)+'px';d.style.top=(20+Math.random()*150)+'px';
+    d.style.transform='rotate('+((Math.random()-0.5)*40)+'deg)';
+    d.dataset.ch=ch;
+    d.onclick=()=>{
+      if(CLICKED.includes(d)){CLICKED=CLICKED.filter(x=>x!==d);d.classList.remove('clicked');}
+      else{CLICKED.push(d);d.classList.add('clicked');}
+    };
+    img.appendChild(d);
+  });
+}
+function submit(){
+  const got=CLICKED.map(d=>d.dataset.ch);
+  const m=document.getElementById('msg');
+  if(got.length===TARGETS.length && got.every((c,i)=>c===TARGETS[i])){
+    m.style.color='green';m.textContent='✅ 通过！按顺序点对了';
+  }else{m.style.color='red';m.textContent='❌ 正确顺序: '+TARGETS.join('→');}
+}
+gen();
+</script></body></html>

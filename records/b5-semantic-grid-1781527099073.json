@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-06-15T20:38:19",
+  "type": "b5-semantic-grid",
+  "url": "http://localhost:8765/captcha/b5-semantic-grid",
+  "m3_raw": "<think>\nLet me analyze each cell in the 3x3 grid:\n\nRow 1:\n- 0: Ship/boat - transportation tool\n- 1: Bicycle - transportation tool\n- 2: Bird - not transportation\n\nRow 2:\n- 3: Cat - not transportation\n- 4: Rabbit - not transportation\n- 5: Airplane - transportation tool\n\nRow 3:\n- 6: Car - transportation tool\n- 7: Dog - not transportation\n- 8: Fish - not transportation\n\nTransportation tools: 0, 1, 5, 6\n</think>\n[0, 1, 5, 6]",
+  "parsed": {
+    "m3_idx": [
+      0,
+      1,
+      5,
+      6
+    ],
+    "target": "交通工具",
+    "run": 4
+  },
+  "success": true,
+  "ui_msg": "✅ 通过！",
+  "version": "v1.1-stability"
+}

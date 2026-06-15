@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-06-15T20:53:15",
+  "type": "a1-plain-ocr",
+  "url": "http://localhost:8765/captcha/a1-plain-ocr",
+  "m3_raw": "<think>\nThe user wants me to identify 4 characters from a CAPTCHA image. Looking at the image, I can see the characters: B, E, 4, X.\n</think>\nBE4X",
+  "parsed": {
+    "m3": "BE4X",
+    "real": "BE4X"
+  },
+  "success": true,
+  "ui_msg": "✅ 通过！答案：BE4X",
+  "version": "v1.1-r2"
+}

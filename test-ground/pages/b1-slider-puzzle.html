@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>B1 滑动拼图</title>
+<style>
+body{font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:40px;background:#f5f5f5}
+.box{background:white;padding:30px;border-radius:8px;max-width:420px;text-align:center}
+#bg{position:relative;width:300px;height:150px;background:#eee;border:1px solid #ccc;margin:15px auto;overflow:hidden}
+#piece{position:absolute;left:0;top:0;width:50px;height:50px;background:#4285f4;cursor:grab;display:flex;align-items:center;justify-content:center;color:white;font-size:12px}
+#piece::after{content:'▶▶'}
+#hole{position:absolute;width:50px;height:50px;background:rgba(0,0,0,0.4);border:2px dashed #fff}
+#track{width:300px;height:6px;background:#ddd;margin:10px auto;position:relative;border-radius:3px}
+#handle{width:20px;height:20px;background:#4285f4;border-radius:50%;position:absolute;left:-10px;top:-7px;cursor:grab}
+button{padding:10px 20px;font-size:16px;margin:5px}
+#msg{margin-top:15px;font-weight:bold;min-height:24px}
+</style></head><body><div class="box">
+<h2>B1 · 滑动拼图 (拖滑块到缺口)</h2>
+<div id="bg"><div id="hole"></div><div id="piece">拖我</div></div>
+<div id="track"><div id="handle" draggable="true"></div></div>
+<button onclick="check()">提交</button>
+<button onclick="gen()">刷新</button>
+<div id="msg"></div>
+</div><script>
+let HOLE_X=200,PIECE_X=0,DRAGGING=false,OFFSET=0;
+function gen(){
+  HOLE_X=180+Math.floor(Math.random()*80);
+  document.getElementById('hole').style.left=HOLE_X+'px';
+  document.getElementById('hole').style.top=(40+Math.floor(Math.random()*30))+'px';
+  PIECE_X=0;update();
+}
+function update(){
+  const p=document.getElementById('piece'),h=document.getElementById('handle');
+  p.style.left=PIECE_X+'px';h.style.left=PIECE_X+'px';
+}
+const handle=document.getElementById('handle');
+handle.addEventListener('mousedown',e=>{DRAGGING=true;OFFSET=e.clientX-handle.getBoundingClientRect().left;});
+document.addEventListener('mousemove',e=>{
+  if(!DRAGGING)return;
+  const rect=handle.parentElement.getBoundingClientRect();
+  PIECE_X=Math.max(0,Math.min(280,e.clientX-rect.left-OFFSET));
+  update();
+});
+document.addEventListener('mouseup',()=>{DRAGGING=false;});
+function check(){
+  const m=document.getElementById('msg');
+  if(Math.abs(PIECE_X-HOLE_X)<15){m.style.color='green';m.textContent='✅ 通过！';}
+  else{m.style.color='red';m.textContent='❌ 缺口在 '+HOLE_X+'px,你拖到了 '+PIECE_X+'px';}
+}
+gen();
+</script></body></html>

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-06-14T23:10:20",
+  "type": "b1-slider-puzzle",
+  "url": "http://localhost:8765/captcha/b1-slider-puzzle",
+  "m3_raw": "<think>The user wants me to identify the center coordinates of the dashed rectangle (puzzle gap) in the image. Looking at the image, I can see a dashed rectangle in the right portion of the image. The image is 300px wide and 150px tall.\n\nThe dashed rectangle appears to be located approximately at x=225, y=80 in the image.</think>\n\n{\"x\": 225, \"y\": 80}",
+  "parsed": {
+    "m3_x": 225,
+    "real_x": 183
+  },
+  "success": false,
+  "ui_msg": "❌ 缺口在 183px,你拖到了 225px"
+}

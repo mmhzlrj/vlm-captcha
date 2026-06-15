@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>A3 算式</title>
+<style>
+body{font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:40px;background:#f5f5f5}
+.box{background:white;padding:30px;border-radius:8px;max-width:400px;text-align:center}
+#expr{font-size:36px;font-weight:bold;margin:20px;letter-spacing:6px}
+input,button{padding:10px 20px;font-size:16px;margin:5px}
+#msg{margin-top:15px;font-weight:bold;min-height:24px}
+</style></head><body><div class="box">
+<h2>A3 · 算式验证码</h2>
+<div id="expr"></div>
+<input id="ans" placeholder="结果" inputmode="numeric" style="width:100px">
+<button onclick="check()">验证</button>
+<button onclick="gen()">刷新</button>
+<div id="msg"></div>
+</div><script>
+let A,B,OP,ANS;
+function gen(){
+  A=Math.floor(Math.random()*30)+1;B=Math.floor(Math.random()*30)+1;
+  const ops=['+','-','×'];OP=ops[Math.floor(Math.random()*3)];
+  if(OP==='-'){if(B>A){[A,B]=[B,A];}} 
+  if(OP==='+')ANS=A+B;if(OP==='-')ANS=A-B;if(OP==='×')ANS=A*B;
+  document.getElementById('expr').textContent=`${A} ${OP} ${B} = ?`;
+}
+function check(){
+  const v=parseInt(document.getElementById('ans').value);
+  const m=document.getElementById('msg');
+  if(v===ANS){m.style.color='green';m.textContent='✅ 正确';}
+  else{m.style.color='red';m.textContent='❌ '+ANS;}
+}
+gen();
+</script></body></html>

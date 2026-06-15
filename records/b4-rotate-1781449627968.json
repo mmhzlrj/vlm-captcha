@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-06-14T23:07:07",
+  "type": "b4-rotate",
+  "url": "http://localhost:8765/captcha/b4-rotate",
+  "m3_raw": "<think>\nThe user wants me to estimate how many degrees clockwise the arrow needs to be rotated to point straight up (vertical).\n\nLooking at the image, the arrow appears to be pointing upward and is already mostly vertical. Let me look more carefully at the angle.\n\nThe arrow seems to be slightly tilted. It looks like it's pointing up and slightly to the right, or it might be almost vertical with a very slight tilt.\n\nLooking at the image, the arrow appears to be tilted slightly clockwise from vertical - meaning it's pointing up and slightly to the right. To make it perfectly vertical pointing up, I would need to rotate it counter-clockwise.\n\nWait, let me reconsider. If the arrow is tilted clockwise from vertical (top of arrow leans to the right), then to make it vertical I need to rotate counter-clockwise, which would be a negative value.\n\nIf the arrow is tilted counter-clockwise from vertical (top of arrow leans to the left), then to make it vertical I need to rotate clockwise, which would be a positive value.\n\nLooking at the image again, the arrow appears to be tilted slightly - the tip seems to be slightly to the left of center, suggesting the arrow is rotated counter-clockwise from vertical. So I'd need to rotate it clockwise.\n\nActually, looking more carefully, the arrow seems nearly vertical but with a slight tilt. The tilt appears to be about 5-10 degrees. Let me estimate it's tilted about 5-10 degrees counter-clockwise, so I need to\n</think>",
+  "parsed": {
+    "m3_deg": 5,
+    "real_deg": -120
+  },
+  "success": false,
+  "ui_msg": "❌ 正确是 -120°(你转了 -5°)"
+}

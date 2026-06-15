@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>B4 旋转角度 (v1.1)</title>
+<style>
+body{font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:40px;background:#f5f5f5}
+.box{background:white;padding:30px;border-radius:8px;max-width:420px;text-align:center}
+#img{width:200px;height:200px;margin:20px auto;border:1px solid #ccc;position:relative;overflow:hidden;background:#fff}
+#target{position:absolute;top:50%;left:50%;width:20px;height:60px;margin-left:-10px;margin-top:-30px;background:#3ad;border-radius:4px;opacity:0.4;transform-origin:50% 100%}
+#target::after{content:'目标';position:absolute;top:-22px;left:-12px;font-size:11px;color:#3ad;width:44px;text-align:center}
+#arrow{position:absolute;top:50%;left:50%;width:20px;height:80px;margin-left:-10px;margin-top:-80px;background:#d33;transform-origin:50% 100%;border-radius:4px}
+#arrow::after{content:'';position:absolute;top:-14px;left:-4px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:14px solid #d33}
+#ctrl{display:flex;align-items:center;gap:15px;margin:15px}
+#angle{width:200px}
+button{padding:10px 20px;font-size:16px;margin:5px}
+#msg{margin-top:15px;font-weight:bold;min-height:24px}
+</style></head><body><div class="box">
+<h2>B4 · 旋转角度 (转正 v1.1)</h2>
+<div id="img"><div id="target"></div><div id="arrow"></div></div>
+<p style="color:#666;font-size:13px;margin:5px">红色=当前箭头, 蓝色=目标方向</p>
+<div id="ctrl">旋转 <input type="range" id="angle" min="-180" max="180" value="0"> 度</div>
+<button onclick="check()">提交</button>
+<button onclick="gen()">刷新</button>
+<div id="msg"></div>
+</div><script>
+let ANSWER_ANGLE=0;
+function gen(){
+  ANSWER_ANGLE=Math.floor((Math.random()-0.5)*12)*30;
+  window.ANSWER_ANGLE=ANSWER_ANGLE;
+  document.getElementById('angle').value=0;
+  document.getElementById('arrow').style.transform='rotate(0deg)';
+  // v1.1 修复: 显示目标方向(蓝色半透明箭头指向目标方向)
+  document.getElementById('target').style.transform=`rotate(${ANSWER_ANGLE}deg)`;
+}
+document.getElementById('angle').addEventListener('input',e=>{
+  document.getElementById('arrow').style.transform='rotate('+e.target.value+'deg)';
+});
+function check(){
+  const v=parseInt(document.getElementById('angle').value);
+  const m=document.getElementById('msg');
+  if(Math.abs((v-ANSWER_ANGLE+540)%360-180)<15){
+    m.style.color='green';m.textContent='✅ 通过！正确角度 '+ANSWER_ANGLE+'°';
+  }else{m.style.color='red';m.textContent='❌ 正确是 '+ANSWER_ANGLE+'°(你转了 '+v+'°)';}
+}
+gen();
+</script></body></html>

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-06-14T23:10:14",
+  "type": "b1-slider-puzzle",
+  "url": "http://localhost:8765/captcha/b1-slider-puzzle",
+  "m3_raw": "<think>The user wants me to identify the center coordinates of a dashed rectangle that marks the puzzle piece gap location in a sliding puzzle CAPTCHA image.\n\nLooking at the image, I can see a gray rectangle with dashed borders on the right side of the image. Let me estimate its center position.\n\nThe image is 300px wide and 150px tall. The dashed rectangle appears to be located in the right portion of the image, roughly in the middle vertically.\n\nLooking at the position, the rectangle appears to be centered around x ≈ 245, y ≈ 75.</think>\n\n{\"x\": 245, \"y\": 75}",
+  "parsed": {
+    "m3_x": 245,
+    "real_x": 220
+  },
+  "success": false,
+  "ui_msg": "❌ 缺口在 220px,你拖到了 245px"
+}

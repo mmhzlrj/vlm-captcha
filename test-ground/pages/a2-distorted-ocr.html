@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>A2 干扰字符</title>
+<style>
+body{font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:40px;background:#f5f5f5}
+.box{background:white;padding:30px;border-radius:8px;max-width:400px;text-align:center}
+canvas{border:1px solid #ccc;display:block;margin:20px auto}
+input,button{padding:10px 20px;font-size:16px;margin:5px}
+#msg{margin-top:15px;font-weight:bold;min-height:24px}
+</style></head><body><div class="box">
+<h2>A2 · 字符+干扰线/扭曲</h2>
+<canvas id="cap" width="200" height="60"></canvas>
+<input id="ans" placeholder="请输入验证码" maxlength="5">
+<button onclick="check()">验证</button>
+<button onclick="gen()">刷新</button>
+<div id="msg"></div>
+</div><script>
+let ANSWER='';
+function gen(){
+  const c=document.getElementById('cap'),x=c.getContext('2d');
+  const chars='abcdefghjkmnpqrstuvwxyz23456789';
+  let s='';for(let i=0;i<5;i++)s+=chars[Math.floor(Math.random()*chars.length)];
+  ANSWER=s;
+  x.fillStyle='#e8e8e8';x.fillRect(0,0,200,60);
+  // 干扰线
+  x.strokeStyle='#aaa';x.lineWidth=1;
+  for(let i=0;i<6;i++){x.beginPath();x.moveTo(Math.random()*200,Math.random()*60);x.lineTo(Math.random()*200,Math.random()*60);x.stroke();}
+  // 干扰点
+  for(let i=0;i<40;i++){x.fillStyle=['#bbb','#999','#ccc'][i%3];x.fillRect(Math.random()*200,Math.random()*60,2,2);}
+  // 扭曲字符（每字随机旋转+错位）
+  x.fillStyle='#222';x.font='bold 28px monospace';
+  for(let i=0;i<5;i++){
+    x.save();x.translate(25+i*30,38);x.rotate((Math.random()-0.5)*0.6);
+    x.fillText(s[i],-10,8);x.restore();
+  }
+}
+function check(){
+  const v=document.getElementById('ans').value.toLowerCase();
+  const m=document.getElementById('msg');
+  if(v===ANSWER){m.style.color='green';m.textContent='✅ 通过！'+ANSWER;}
+  else{m.style.color='red';m.textContent='❌ 错误：'+ANSWER;}
+}
+gen();
+</script></body></html>
